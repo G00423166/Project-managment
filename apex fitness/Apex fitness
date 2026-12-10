@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Fitness</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone">
+    <div class="bar"><span id="clock">9:41</span><span>📶 🛜 🔋</span></div>
+    <div id="msg"></div>
+
+    <!-- Login / Sign Up Screen -->
+    <div id="authView" class="view active">
+      <svg width="95" height="70" viewBox="0 0 120 90" fill="none">
+        <polygon points="60,8 42,46 60,82 78,46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
+        <polygon points="60,8 48,32 60,40 72,32" fill="#1d4ed8"/>
+        <polyline points="14,72 60,12 106,72" stroke="#0f172a" stroke-width="4"/>
+      </svg>
+      <h1>Create an account or log in to get started</h1>
+      <button class="primary" onclick="openForm('Sign Up')">Sign Up</button>
+      <div class="or">or</div>
+      <button class="secondary" onclick="openForm('Log in')">Log in</button>
+      <button class="social" onclick="login('Google User')"><b>G</b> Continue with Google</button>
+      <button class="social" onclick="login('Apple User')"> Continue with Apple</button>
+
+      <form id="authForm">
+        <input id="email" type="email" placeholder="Email" required />
+        <input id="pass" type="password" placeholder="Password" required />
+        <button id="submitBtn" class="primary" type="submit">Continue</button>
+      </form>
+    </div>
+
+    <!-- Member Dashboard -->
+    <div id="dashView" class="view">
+      <div class="row"><strong id="welcome">Welcome</strong><button class="mini secondary" onclick="logout()">Log out</button></div>
+
+      <div class="card">
+        <strong>Body Measurements (kg)</strong>
+        <div class="row">
+          <input id="curW" type="number" step="0.1" placeholder="Current" />
+          <input id="goalW" type="number" step="0.1" placeholder="Goal" />
+          <button class="mini primary" onclick="saveWeight()">Save</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Gym Classes</strong>
+        <div id="classes"></div>
+      </div>
+
+      <div class="card">
+        <strong>Goal Plan</strong>
+        <div class="row" id="plans"></div>
+      </div>
+
+      <div class="card row">
+        <span id="price">Student Discount (25%): €40/mo</span>
+        <input id="student" type="checkbox" onchange="toggleStudent()" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
