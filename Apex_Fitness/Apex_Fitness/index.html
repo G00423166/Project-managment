@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Apex Fitness">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Apex Fitness | Train with purpose</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main class="app-shell">
+    <section id="authView" class="auth-layout">
+      <div class="brand-panel">
+        <div class="brand"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> FITNESS</span></span></div>
+        <div class="brand-copy">
+          <span class="eyebrow">YOUR GOALS. YOUR PACE.</span>
+          <h1>Stronger starts<br><span>right here.</span></h1>
+          <p>Build consistency, track your progress and make every session count with your personal fitness space.</p>
+          <div class="feature-pills"><span>✦ Personal plans</span><span>✦ Progress tracking</span><span>✦ Everyday nutrition</span></div>
+        </div>
+        <div class="brand-footer">APEX FITNESS · TRAIN WITH PURPOSE</div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-top"><div class="brand mobile-brand"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> FITNESS</span></span></div><div class="auth-actions"><button id="installAppBtn" class="install-btn hidden" type="button">＋ Install app</button><span class="secure-label">MEMBER AREA</span></div></div>
+        <div class="auth-content">
+          <div class="auth-tabs"><button id="loginTab" class="auth-tab active" type="button" onclick="setAuthMode('login')">Log in</button><button id="signupTab" class="auth-tab" type="button" onclick="setAuthMode('signup')">Create account</button></div>
+          <h2 id="authTitle">Welcome back</h2><p id="authSubtitle" class="muted">Log in to continue your fitness journey.</p>
+          <form id="authForm">
+            <label id="nameWrap" class="field hidden">Your name<input id="fullName" type="text" placeholder="e.g. Lily Malone" autocomplete="name"></label>
+            <label class="field">Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+            <label class="field">Password<input id="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required></label>
+            <button id="authSubmit" class="btn btn-primary full" type="submit">Log in <span>→</span></button>
+          </form>
+          <div class="demo-note"><strong>New to Apex?</strong><p>Create an account to save your profile, workouts, meals and progress on this device.</p></div>
+          <div class="info-card"><div class="info-icon">ⓘ</div><div><strong>About Apex Fitness</strong><p>Apex is a simple training companion for setting goals, following workouts, recording activity and building balanced eating habits. Start at your level and progress at a pace that feels right.</p></div></div>
+          <p class="fine-print">Demo app: account data is stored in this browser only. Do not use a password you use elsewhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> FITNESS</span></span></div>
+        <div class="side-label">YOUR SPACE</div>
+        <nav class="side-nav">
+          <button data-tab="home" class="side-link active" onclick="switchTab('home')">⌂ <span>Home</span></button>
+          <button data-tab="progress" class="side-link" onclick="switchTab('progress')">▥ <span>Progress</span></button>
+          <button data-tab="workout" class="side-link" onclick="switchTab('workout')">↗ <span>Workouts</span></button>
+          <button data-tab="nutrition" class="side-link" onclick="switchTab('nutrition')">◉ <span>Nutrition</span></button>
+        </nav>
+        <div class="sidebar-bottom"><div class="avatar" id="sideAvatar">A</div><div class="member-mini"><strong id="sideName">Member</strong><span>APEX MEMBER</span></div><button class="logout-icon" onclick="logout()" title="Log out" aria-label="Log out">↪</button></div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar"><div><span class="eyebrow">APEX FITNESS / MEMBER SPACE</span><h2 id="pageTitle">Home</h2></div><div class="top-user"><button id="installDashboardBtn" class="install-btn hidden" type="button">＋ Install app</button><span class="online-dot"></span><span id="topName">Member</span><div class="avatar small" id="topAvatar">A</div></div></header>
+        <div class="content">
+          <section id="homePage" class="page active">
+            <div class="welcome-banner"><div><span class="eyebrow pale">LET'S MAKE TODAY COUNT</span><h1>Welcome back, <span id="welcomeName">Athlete</span>.</h1><p>Small steps. Strong habits. Real progress.</p><button class="btn btn-light" onclick="switchTab('workout')">Explore workouts <span>→</span></button></div><div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="banner-A">A</div></div></div>
+            <div class="section-title"><div><span class="eyebrow">YOUR OVERVIEW</span><h3>Your fitness snapshot</h3></div><button class="text-btn" onclick="switchTab('progress')">View progress →</button></div>
+            <div class="metric-grid">
+              <article class="metric-card"><span class="metric-icon">↗</span><span class="metric-label">Workouts completed</span><strong id="homeWorkouts">0</strong><small>Keep building your routine</small></article>
+              <article class="metric-card"><span class="metric-icon">◷</span><span class="metric-label">Training minutes</span><strong id="homeMinutes">0</strong><small>Total time logged</small></article>
+              <article class="metric-card"><span class="metric-icon">♨</span><span class="metric-label">Current weight</span><strong id="homeWeight">—</strong><small>Update in your profile</small></article>
+              <article class="metric-card"><span class="metric-icon">◎</span><span class="metric-label">Meals logged today</span><strong id="homeMeals">0</strong><small>Fuel your progress</small></article>
+            </div>
+            <div class="two-col">
+              <article class="panel"><div class="panel-heading"><div><span class="eyebrow">GET MOVING</span><h3>Today's workout</h3></div><span class="tag">SUGGESTED</span></div><div class="workout-feature"><div class="workout-symbol">✦</div><div><strong>Full Body Foundation</strong><p>30 min · Beginner · Full body</p></div></div><p class="body-copy">A balanced session to build strength and establish good movement habits.</p><button class="btn btn-primary" onclick="startWorkout('Full Body Foundation',30)">Start workout <span>→</span></button></article>
+              <article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR DETAILS</span><h3>Fitness profile</h3></div><button class="text-btn" onclick="openProfile()">Edit</button></div><div class="profile-list"><div><span>Main goal</span><strong id="homeGoal">Not set</strong></div><div><span>Height</span><strong id="homeHeight">Not set</strong></div><div><span>Goal weight</span><strong id="homeGoalWeight">Not set</strong></div></div><p class="body-copy">Keep your details up to date so your progress view reflects your goals.</p></article>
+            </div>
+            <article id="profilePanel" class="panel profile-panel hidden"><div class="panel-heading"><div><span class="eyebrow">PERSONAL INFORMATION</span><h3>Your fitness profile</h3></div><button class="text-btn" onclick="closeProfile()">Close</button></div><form id="profileForm" class="profile-form"><label class="field">Display name<input id="profileName" required></label><label class="field">Height (cm)<input id="height" type="number" min="80" max="250" step="0.1" placeholder="170"></label><label class="field">Current weight (kg)<input id="curW" type="number" min="20" max="350" step="0.1" placeholder="75"></label><label class="field">Goal weight (kg)<input id="goalW" type="number" min="20" max="350" step="0.1" placeholder="70"></label><label class="field">Main fitness goal<select id="goalFocus"><option value="">Choose a goal</option><option>Build muscle</option><option>Lose body fat</option><option>Improve fitness and stamina</option><option>Get stronger</option><option>Feel healthier and more confident</option><option>Build a consistent routine</option></select></label><button class="btn btn-primary" type="submit">Save profile</button></form></article>
+          </section>
+
+          <section id="progressPage" class="page">
+            <div class="page-intro"><span class="eyebrow">CONSISTENCY ADDS UP</span><h2>Your progress</h2><p>Every workout you complete is a step forward. Track your activity and celebrate the wins.</p></div>
+            <div class="metric-grid"><article class="metric-card"><span class="metric-label">Workouts completed</span><strong id="progressWorkouts">0</strong><small>Sessions logged</small></article><article class="metric-card"><span class="metric-label">Total minutes</span><strong id="progressMinutes">0</strong><small>Time spent training</small></article><article class="metric-card"><span class="metric-label">Meals recorded</span><strong id="progressMeals">0</strong><small>Food entries saved</small></article></div>
+            <div class="two-col"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">WEIGHT TRACKER</span><h3>Current vs goal</h3></div></div><div class="weight-numbers"><div><span>Current</span><strong id="progressCurrentWeight">—</strong></div><div><span>Goal</span><strong id="progressGoalWeight">—</strong></div></div><div class="progress-track"><div id="weightProgress" class="progress-fill"></div></div><p id="weightProgressText" class="body-copy">Add your current and goal weight in your profile to track this.</p><button class="btn btn-outline" onclick="openProfile()">Update measurements</button></article><article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR FOCUS</span><h3>Goal reminder</h3></div></div><div class="goal-callout"><span>✦</span><strong id="progressGoal">Choose your goal</strong></div><p class="body-copy">Progress is personal. Focus on the habits you can repeat, not perfection.</p></article></div>
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Workout history</h3></div></div><div id="activityList" class="activity-list"><p class="empty-state">No workouts logged yet. Complete a workout to see it here.</p></div></article>
+          </section>
+
+          <section id="workoutPage" class="page">
+            <div class="page-intro"><span class="eyebrow">MOVE WITH PURPOSE</span><h2>Workout library</h2><p>Choose a session that suits your energy and experience. Mark it complete to add it to your progress.</p></div>
+            <div class="filter-row"><label class="field compact">Level<select id="levelFilter" onchange="renderWorkouts()"><option value="All">All levels</option><option>Beginner</option><option>Intermediate</option></select></label><label class="field compact">Focus<select id="focusFilter" onchange="renderWorkouts()"><option value="All">All focus areas</option><option>Full body</option><option>Strength</option><option>Cardio</option><option>Core</option></select></label></div>
+            <div id="workoutGrid" class="workout-grid"></div>
+            <article id="activeWorkout" class="panel active-workout hidden"><div class="panel-heading"><div><span class="eyebrow">SESSION IN PROGRESS</span><h3 id="activeWorkoutName">Workout</h3></div><button class="text-btn" onclick="cancelWorkout()">Cancel</button></div><p id="activeWorkoutInfo" class="body-copy"></p><div id="exerciseList" class="exercise-list"></div><button class="btn btn-primary" onclick="completeWorkout()">Complete workout ✓</button></article>
+          </section>
+
+          <section id="nutritionPage" class="page">
+            <div class="page-intro"><span class="eyebrow">FUEL YOUR BODY</span><h2>Nutrition tracker</h2><p>Build awareness of your everyday eating habits. Add meals and keep a simple food diary.</p></div>
+            <div class="nutrition-summary"><div><span class="eyebrow pale">TODAY'S FOOD DIARY</span><h3 id="todayDate"></h3><p id="mealCountText">No meals logged yet</p></div><div class="meal-total"><strong id="calorieTotal">0</strong><span>estimated kcal</span></div></div>
+            <div class="two-col nutrition-cols"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">ADD AN ENTRY</span><h3>Log a meal</h3></div></div><form id="mealForm" class="meal-form"><label class="field">Meal name<input id="mealName" placeholder="e.g. Chicken and rice" required></label><label class="field">Meal type<select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label><label class="field">Estimated calories (kcal)<input id="mealCalories" type="number" min="0" max="10000" placeholder="e.g. 450"></label><label class="field">Notes (optional)<textarea id="mealNotes" rows="2" placeholder="Ingredients or how you felt..."></textarea></label><button class="btn btn-primary" type="submit">Add to food diary</button></form></article><article class="panel"><div class="panel-heading"><div><span class="eyebrow">TODAY</span><h3>Meals logged</h3></div></div><div id="mealList" class="meal-list"><p class="empty-state">Your meals will appear here.</p></div></article></div>
+            <div class="nutrition-tip"><span>✦</span><div><strong>A balanced approach</strong><p>Include a variety of foods, drink water regularly and choose habits you can maintain. Calorie estimates are optional and are not a medical or dietary prescription.</p></div></div>
+          </section>
+        </div>
+        <nav class="bottom-nav" aria-label="Main navigation"><button data-tab="home" class="bottom-link active" onclick="switchTab('home')"><span>⌂</span>Home</button><button data-tab="progress" class="bottom-link" onclick="switchTab('progress')"><span>▥</span>Progress</button><button data-tab="workout" class="bottom-link" onclick="switchTab('workout')"><span>↗</span>Workout</button><button data-tab="nutrition" class="bottom-link" onclick="switchTab('nutrition')"><span>◉</span>Nutrition</button></nav>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body></html>
